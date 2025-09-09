@@ -19,7 +19,7 @@ jobs:
 
       - name: Create data collection template
         run: |
-          cat > data_template.md << 'TEMPLATE'
+          cat > data_template.md << 'EOF'
           # 拼多多狗粮数据收集模板
 
           ## 使用说明
@@ -31,46 +31,43 @@ jobs:
 
           ## 数据模板
 
-          ```csv
           商品名称,价格,销量,店铺名称
           示例：疯狂的小狗狗粮通用型40斤装,89.9,10万+,疯狂小狗旗舰店
-          ```
-
-          请按照上面的格式填写数据，每行一个商品。
-          TEMPLATE
+          EOF
 
           echo "数据收集模板已创建"
 
       - name: Analyze sample data
         run: |
-          cat > analyze.js << 'SCRIPT'
+          cat > analyze.js << 'EOF'
           const fs = require('fs');
 
-          // 示例数据 - 基于市场常见情况的模拟数据
+          // 示例数据
           const sampleData = `商品名称,价格,销量,店铺名称
-比瑞吉天然粮无谷狗粮20kg,268,5万+,比瑞吉官方店
-皇家狗粮A3幼犬粮15kg,385,3万+,皇家宠物食品旗舰店
-冠能狗粮中大型犬成犬粮12kg,298,2.5万+,冠能官方旗舰店
-麦富迪狗粮牛肉双拼粮20kg,158,2万+,麦富迪旗舰店
-力狼狗粮通用型40斤,69.9,1.8万+,力狼宠物用品店
-海洋之星狗粮三文鱼配方12kg,428,1.5万+,海洋之星旗舰店
-伯纳天纯狗粮无谷配方10kg,338,1.2万+,伯纳天纯官方店
-醇粹狗粮小型犬专用10kg,198,1万+,醇粹宠物食品店
-耐威克狗粮全价成犬粮15kg,178,9000+,耐威克官方店
-宝路狗粮牛肉味成犬粮10kg,128,8500+,宝路官方旗舰店
-好主人狗粮通用型20kg,118,8000+,好主人宠物用品店
-诺瑞狗粮牛肉味全犬期20kg,168,7500+,诺瑞宠物食品店
-佩玛思特狗粮无谷低敏配方10kg,298,7000+,佩玛思特旗舰店
-爱肯拿狗粮鸡肉配方11.4kg,580,6500+,爱肯拿官方店
-渴望狗粮六种鱼配方11.4kg,680,6000+,渴望官方旗舰店
-纽顿狗粮无谷低升糖11.4kg,498,5500+,纽顿宠物食品店
-百利狗粮无谷鸡肉配方11.3kg,458,5000+,百利官方店
-GO狗粮九种肉全犬粮11.3kg,528,4500+,GO官方旗舰店
-NOW狗粮无谷四种肉11.3kg,498,4000+,NOW宠物食品店`;
+          疯狂的小狗狗粮通用型40斤装,89.9,10万+,疯狂小狗旗舰店
+          比瑞吉天然粮无谷狗粮20kg,268,5万+,比瑞吉官方店
+          皇家狗粮A3幼犬粮15kg,385,3万+,皇家宠物食品旗舰店
+          冠能狗粮中大型犬成犬粮12kg,298,2.5万+,冠能官方旗舰店
+          麦富迪狗粮牛肉双拼粮20kg,158,2万+,麦富迪旗舰店
+          力狼狗粮通用型40斤,69.9,1.8万+,力狼宠物用品店
+          海洋之星狗粮三文鱼配方12kg,428,1.5万+,海洋之星旗舰店
+          伯纳天纯狗粮无谷配方10kg,338,1.2万+,伯纳天纯官方店
+          醇粹狗粮小型犬专用10kg,198,1万+,醇粹宠物食品店
+          耐威克狗粮全价成犬粮15kg,178,9000+,耐威克官方店
+          宝路狗粮牛肉味成犬粮10kg,128,8500+,宝路官方旗舰店
+          好主人狗粮通用型20kg,118,8000+,好主人宠物用品店
+          诺瑞狗粮牛肉味全犬期20kg,168,7500+,诺瑞宠物食品店
+          佩玛思特狗粮无谷低敏配方10kg,298,7000+,佩玛思特旗舰店
+          爱肯拿狗粮鸡肉配方11.4kg,580,6500+,爱肯拿官方店
+          渴望狗粮六种鱼配方11.4kg,680,6000+,渴望官方旗舰店
+          纽顿狗粮无谷低升糖11.4kg,498,5500+,纽顿宠物食品店
+          百利狗粮无谷鸡肉配方11.3kg,458,5000+,百利官方店
+          GO狗粮九种肉全犬粮11.3kg,528,4500+,GO官方旗舰店
+          NOW狗粮无谷四种肉11.3kg,498,4000+,NOW宠物食品店`;
 
           // 解析数据
           function parseData(csvData) {
-            const lines = csvData.trim().split('\n');
+            const lines = csvData.trim().split('\\n');
             const headers = lines[0].split(',');
             const data = [];
             
@@ -104,13 +101,11 @@ NOW狗粮无谷四种肉11.3kg,498,4000+,NOW宠物食品店`;
 
           // 分析数据
           function analyzeData(data) {
-            // 价格分析
             const prices = data.map(d => d.price);
             const avgPrice = prices.reduce((a, b) => a + b, 0) / prices.length;
             const minPrice = Math.min(...prices);
             const maxPrice = Math.max(...prices);
             
-            // 价格区间分布
             const priceRanges = {
               '0-100': data.filter(d => d.price <= 100).length,
               '100-200': data.filter(d => d.price > 100 && d.price <= 200).length,
@@ -119,7 +114,6 @@ NOW狗粮无谷四种肉11.3kg,498,4000+,NOW宠物食品店`;
               '500+': data.filter(d => d.price > 500).length
             };
             
-            // 品牌分析
             const brands = {};
             data.forEach(item => {
               const brand = item.name.split(/狗粮|犬粮/)[0].trim();
@@ -140,64 +134,60 @@ NOW狗粮无谷四种肉11.3kg,498,4000+,NOW宠物食品店`;
           const data = parseData(sampleData);
           const analysis = analyzeData(data);
 
-          // 生成详细报告
-          let report = '# 拼多多宠物狗粮市场分析报告\n\n';
-          report += `生成时间: ${new Date().toLocaleString('zh-CN')}\n`;
-          report += `分析商品数: ${analysis.totalProducts}\n\n`;
+          let report = '# 拼多多宠物狗粮市场分析报告\\n\\n';
+          report += '生成时间: ' + new Date().toLocaleString('zh-CN') + '\\n';
+          report += '分析商品数: ' + analysis.totalProducts + '\\n\\n';
           
-          report += '## 销量TOP20排行榜\n\n';
-          report += '| 排名 | 商品名称 | 价格(元) | 销量 | 店铺 |\n';
-          report += '|------|----------|----------|------|------|\n';
+          report += '## 销量TOP20排行榜\\n\\n';
+          report += '| 排名 | 商品名称 | 价格(元) | 销量 | 店铺 |\\n';
+          report += '|------|----------|----------|------|------|\\n';
           
           data.forEach(item => {
-            report += `| ${item.rank} | ${item.name} | ¥${item.price} | ${item.salesText} | ${item.shop} |\n`;
+            report += '| ' + item.rank + ' | ' + item.name + ' | ￥' + item.price + ' | ' + item.salesText + ' | ' + item.shop + ' |\\n';
           });
           
-          report += '\n## 价格分析\n\n';
-          report += `- 平均价格: ¥${analysis.avgPrice.toFixed(2)}\n`;
-          report += `- 最低价格: ¥${analysis.minPrice}\n`;
-          report += `- 最高价格: ¥${analysis.maxPrice}\n\n`;
+          report += '\\n## 价格分析\\n\\n';
+          report += '- 平均价格: ￥' + analysis.avgPrice.toFixed(2) + '\\n';
+          report += '- 最低价格: ￥' + analysis.minPrice + '\\n';
+          report += '- 最高价格: ￥' + analysis.maxPrice + '\\n\\n';
           
-          report += '### 价格区间分布\n\n';
+          report += '### 价格区间分布\\n\\n';
           Object.entries(analysis.priceRanges).forEach(([range, count]) => {
             const percent = (count / analysis.totalProducts * 100).toFixed(1);
-            report += `- ¥${range}: ${count}个商品 (${percent}%)\n`;
+            report += '- ￥' + range + ': ' + count + '个商品 (' + percent + '%)\\n';
           });
           
-          report += '\n## 品牌分布\n\n';
+          report += '\\n## 品牌分布\\n\\n';
           const sortedBrands = Object.entries(analysis.brands)
             .sort((a, b) => b[1] - a[1])
             .slice(0, 10);
           
           sortedBrands.forEach(([brand, count]) => {
-            report += `- ${brand}: ${count}个商品\n`;
+            report += '- ' + brand + ': ' + count + '个商品\\n';
           });
           
-          report += '\n## 市场洞察\n\n';
-          report += '1. **价格分层明显**：市场呈现明显的价格分层，低端(100元以下)、中端(100-300元)、高端(300元以上)各有市场\n';
-          report += '2. **国产品牌占主导**：疯狂的小狗、比瑞吉等国产品牌在销量上占据优势\n';
-          report += '3. **大包装受欢迎**：10kg以上的大包装产品销量普遍较高，说明消费者倾向于批量购买\n';
-          report += '4. **进口品牌定位高端**：渴望、爱肯拿等进口品牌价格较高，但仍有稳定销量\n';
+          report += '\\n## 市场洞察\\n\\n';
+          report += '1. **价格分层明显**：市场呈现明显的价格分层，低端(100元以下)、中端(100-300元)、高端(300元以上)各有市场\\n';
+          report += '2. **国产品牌占主导**：疯狂的小狗、比瑞吉等国产品牌在销量上占据优势\\n';
+          report += '3. **大包装受欢迎**：10kg以上的大包装产品销量普遍较高，说明消费者倾向于批量购买\\n';
+          report += '4. **进口品牌定位高端**：渴望、爱肯拿等进口品牌价格较高，但仍有稳定销量\\n';
           
-          // 保存文件
           fs.writeFileSync('analysis_report.md', report);
           fs.writeFileSync('raw_data.json', JSON.stringify(data, null, 2));
           fs.writeFileSync('analysis_summary.json', JSON.stringify(analysis, null, 2));
           
-          // 生成简洁版报告
-          let simpleReport = '拼多多狗粮销量TOP10\n\n';
+          let simpleReport = '拼多多狗粮销量TOP10\\n\\n';
           data.slice(0, 10).forEach(item => {
-            simpleReport += `${item.rank}. ${item.name}\n`;
-            simpleReport += `   价格: ¥${item.price} | 销量: ${item.salesText}\n\n`;
+            simpleReport += item.rank + '. ' + item.name + '\\n';
+            simpleReport += '   价格: ￥' + item.price + ' | 销量: ' + item.salesText + '\\n\\n';
           });
           
           fs.writeFileSync('top10.txt', simpleReport);
           
           console.log('分析完成！');
-          console.log(`平均价格: ¥${analysis.avgPrice.toFixed(2)}`);
-          console.log(`价格范围: ¥${analysis.minPrice} - ¥${analysis.maxPrice}`);
-
-          SCRIPT
+          console.log('平均价格: ￥' + analysis.avgPrice.toFixed(2));
+          console.log('价格范围: ￥' + analysis.minPrice + ' - ￥' + analysis.maxPrice);
+          EOF
 
           node analyze.js
 
